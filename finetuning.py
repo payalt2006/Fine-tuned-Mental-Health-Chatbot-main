@@ -35,3 +35,14 @@ from huggingface_hub import interpreter_login
 
 interpreter_login()
 
+dataset= load_dataset("Amod/mental_health_counseling_conversations", split="train")
+
+dataset
+
+import pandas as pd
+df = pd.DataFrame(dataset)
+
+df.head(5)
+
+df.info()
+
