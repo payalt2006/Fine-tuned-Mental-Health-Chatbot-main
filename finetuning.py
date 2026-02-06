@@ -46,3 +46,29 @@ df.head(5)
 
 df.info()
 
+def format_row(row):
+  question = row['Context']
+  answer = row['Response']
+  formatted_string = f"[INST] {question} [/INST] {answer} "
+  return formatted_string
+
+df['Formatted']= df.apply(format_row, axis=1)
+
+df['Formatted']
+
+new_df = df.rename(columns={'Formatted':'text'})
+
+new_df
+
+new_df = new_df['text']
+
+new_df.head(3)
+
+new_df.to_csv("formatted_dataset.csv",index=False)
+
+
+
+training_dataset = load_dataset("csv",data_files="formatted_dataset.csv",split="train")
+
+training_dataset
+
