@@ -72,3 +72,39 @@ training_dataset = load_dataset("csv",data_files="formatted_dataset.csv",split="
 
 training_dataset
 
+"""### Fine Tuning Code"""
+
+base_model = "microsoft/phi-2"
+new_model = "phi2_mental_health"
+
+tokenizer = AutoTokenizer.from_pretrained(base_model,use_fast=True)
+
+tokenizer.pad_token = tokenizer.eos_token
+
+from transformers import AutoModelForCausalLM, TrainingArguments, BitsAndBytesConfig
+from peft import LoraConfig, prepare_model_for_kbit_training
+import torch
+
+# Fix padding side
+tokenizer.padding_side = "right"
+
+# Configure 4-bit quantization
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_use_double_quant=False,
+    bnb_4bit_quant_type="nf4",
+    bnb_4bit_compute_dtype=torch.bfloat16,
+)
+
+# Load model with quantization
+model = AutoModelForCausalLM.from_pretrained(
+    base_model,
+    quantization_config=bnb_config,
+    device_map="auto",  # Auto-distribute across available GPUs
+    trust_remote_code=True,
+)
+
+# Model configuration
+model.config.use_cache = False
+model.config.pretraining_tp = 1
+
