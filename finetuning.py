@@ -108,3 +108,32 @@ model = AutoModelForCausalLM.from_pretrained(
 model.config.use_cache = False
 model.config.pretraining_tp = 1
 
+# Prepare for LoRA training with gradient checkpointing
+model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+
+# Training arguments
+training_arguments = TrainingArguments(
+    output_dir="mdGPT",
+    num_train_epochs=1,
+    per_device_train_batch_size=4,
+    gradient_accumulation_steps=32,
+    eval_steps=100,
+    save_steps=1500,
+    logging_steps=15,
+    optim="paged_adamw_8bit",
+    lr_scheduler_type="cosine",  # Fixed typo
+    learning_rate=2e-4,
+    weight_decay=0.01,
+    warmup_ratio=0.05,
+)
+
+# LoRA configuration
+peft_config = LoraConfig(
+    lora_alpha=64,
+    lora_dropout=0.05,
+    r=32,
+    bias="none",
+    task_type="CAUSAL_LM",
+    target_modules=["Wqkv", "fc1", "fc2"]
+)
+
