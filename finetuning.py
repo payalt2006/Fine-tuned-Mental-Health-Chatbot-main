@@ -137,3 +137,22 @@ peft_config = LoraConfig(
     target_modules=["Wqkv", "fc1", "fc2"]
 )
 
+training_dataset
+
+tokenized_dataset
+
+print(tokenized_dataset)
+
+print(training_dataset['text'])
+
+trainer = SFTTrainer(
+    model=model,
+    train_dataset=training_dataset,
+    peft_config=peft_config,
+    tokenizer=tokenizer,
+    args=training_arguments
+
+)
+
+training_dataset
+
