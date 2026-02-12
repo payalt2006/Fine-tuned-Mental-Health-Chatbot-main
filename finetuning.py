@@ -109,14 +109,14 @@ model.config.use_cache = False
 model.config.pretraining_tp = 1
 
 # Prepare for LoRA training with gradient checkpointing
-model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
 
 # Training arguments
 training_arguments = TrainingArguments(
     output_dir="mdGPT",
     num_train_epochs=1,
     per_device_train_batch_size=4,
-    gradient_accumulation_steps=32,
+    gradient_accumulation_steps=4,
     eval_steps=100,
     save_steps=1500,
     logging_steps=15,
@@ -155,4 +155,18 @@ trainer = SFTTrainer(
 )
 
 training_dataset
+
+# Set padding token
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token  # Use EOS as padding if available
+    if tokenizer.pad_token is None:  # If eos_token is also None, add a new PAD token
+        tokenizer.add_special_tokens({'pad_token': '[PAD]'})
+
+# Resize model embedding size
+model.resize_token_embeddings(len(tokenizer))
+
+# Now train
+trainer.train()
+
+
 
