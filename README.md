@@ -13,6 +13,15 @@ MindTune AI is an open-source framework and research project focused on fine-tun
 *   **Optimized Training Pipeline:** Utilizes gradient checkpointing, cosine learning rate schedules, and paged optimizers to ensure stable and fast training convergence.
 
 ---
+
+## 📂 Repository Structure
+
+*   [`finetuning.py`](file:///c:/Users/himan/Downloads/Fine-tuned-Mental-Health-Chatbot-main-main/Fine-tuned-Mental-Health-Chatbot-main-main/finetuning.py): Preprocesses the dataset and performs 4-bit QLoRA fine-tuning on `microsoft/phi-2` using Hugging Face's `transformers`, `peft`, and `trl`.
+*   [`finetune_llama3_1b.py`](file:///c:/Users/himan/Downloads/Fine-tuned-Mental-Health-Chatbot-main-main/Fine-tuned-Mental-Health-Chatbot-main-main/finetune_llama3_1b.py): Fine-tunes `meta-llama/Llama-3.2-1B-Instruct` on the `ChatDoctor` dataset using the Lamini platform.
+*   [`README.md`](file:///c:/Users/himan/Downloads/Fine-tuned-Mental-Health-Chatbot-main-main/Fine-tuned-Mental-Health-Chatbot-main-main/README.md): Documentation of the project's setup, usage, and training process.
+
+---
+
 ## 🛠️ Tech Stack & Dependencies
 
 *   **Frameworks:** PyTorch, Hugging Face Transformers, Hugging Face PEFT, TRL (Transformer Reinforcement Learning)
@@ -36,6 +45,15 @@ Ensure you have Python 3.8+ and PyTorch installed, then run:
 pip install torch peft bitsandbytes transformers trl accelerate einops tqdm scipy pandas datasets lamini
 ```
 
+### 3️⃣ Authenticate with Hugging Face
+For access to gated models or downloading models from Hugging Face:
+```python
+from huggingface_hub import interpreter_login
+interpreter_login()
+```
+
+---
+
 ## 💡 How to Run Fine-Tuning
 
 ### Option A: Local QLoRA Training (Phi-2)
@@ -50,3 +68,13 @@ This script will:
 4. Configure LoRA adapters targetting layers `Wqkv`, `fc1`, and `fc2`.
 5. Initiate training using `SFTTrainer`.
 
+### Option B: Cloud Fine-Tuning via Lamini (Llama 3.2 1B)
+To run cloud-based training for Llama 3.2 1B Instruct on the ChatDoctor dataset:
+1. Open [`finetune_llama3_1b.py`](file:///c:/Users/himan/Downloads/Fine-tuned-Mental-Health-Chatbot-main-main/Fine-tuned-Mental-Health-Chatbot-main-main/finetune_llama3_1b.py) and update the API key:
+   ```python
+   lamini.api_key = "your_lamini_api_key"
+   ```
+2. Execute the script:
+   ```sh
+   python finetune_llama3_1b.py
+   ```
