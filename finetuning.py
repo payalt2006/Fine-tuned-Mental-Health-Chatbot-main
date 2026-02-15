@@ -109,14 +109,14 @@ model.config.use_cache = False
 model.config.pretraining_tp = 1
 
 # Prepare for LoRA training with gradient checkpointing
-model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
+model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
 
 # Training arguments
 training_arguments = TrainingArguments(
     output_dir="mdGPT",
     num_train_epochs=1,
     per_device_train_batch_size=4,
-    gradient_accumulation_steps=4,
+    gradient_accumulation_steps=32,
     eval_steps=100,
     save_steps=1500,
     logging_steps=15,
